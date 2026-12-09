@@ -1,0 +1,125 @@
+--- a/okvis_ros/src/okvis_node_synchronous.cpp
++++ b/okvis_ros/src/okvis_node_synchronous.cpp
+@@ -51,7 +51,7 @@
+ #include <iostream>
+ #include <memory>
+ #include <opencv2/highgui/highgui.hpp>  // Sharmin
+-// #include <depth_node_py/Depth.h>  // Sharmin
++#include <depth_node_py/Depth.h>  // Sharmin (TPK4560: re-enabled, stub message)
+ #include <string>
+ #include <vector>
+ 
+@@ -113,6 +113,13 @@
+                                                  std::placeholders::_3));
+   okvis_estimator.setStateCallback(
+       std::bind(&okvis::Publisher::publishStateAsCallback, &publisher, std::placeholders::_1, std::placeholders::_2));
++  // TPK4560: write the optimised state of every frame to the csv file (the callback was not set)
++  okvis_estimator.setFullStateCallback(std::bind(&okvis::Publisher::csvSaveFullStateAsCallback,
++                                                 &publisher,
++                                                 std::placeholders::_1,
++                                                 std::placeholders::_2,
++                                                 std::placeholders::_3,
++                                                 std::placeholders::_4));
+   okvis_estimator.setBlocking(true);
+   publisher.setParameters(parameters);  // pass the specified publishing stuff
+ 
+@@ -208,7 +215,7 @@
+ 
+     // check if at the end
+     // Sharmin
+-    if (view_sonar_iterator == view_sonar.end()) {
++    if (false && view_sonar_iterator == view_sonar.end()) {  // TPK4560: sonar/depth ending does not end the run
+       std::cout << std::endl << "Finished. Press any key to exit." << std::endl << std::flush;
+       char k = 0;
+       while (k == 0 && ros::ok()) {
+@@ -218,7 +225,7 @@
+       return 0;
+     }
+     // Sharmin
+-    if (view_depth_iterator == view_depth.end()) {
++    if (false && view_depth_iterator == view_depth.end()) {  // TPK4560: sonar/depth ending does not end the run
+       std::cout << std::endl << "Finished. Press any key to exit." << std::endl << std::flush;
+       char k = 0;
+       while (k == 0 && ros::ok()) {
+@@ -272,7 +279,7 @@
+       // Sharmin
+       // get all Sonar measurements till then
+       okvis::Time t_sonar = start;
+-      do {
++      while (view_sonar_iterator != view_sonar.end() && t_sonar <= t) {  // TPK4560: guarded (was do-while)
+         imagenex831l::ProcessedRange::ConstPtr msg = view_sonar_iterator->instantiate<imagenex831l::ProcessedRange>();
+         double rangeResolution = msg->max_range / msg->intensity.size();
+         int max = 0;
+@@ -293,36 +300,26 @@
+ 
+         // add the Sonar measurement for (blocking) processing
+         if (t_sonar - start > deltaT) {
+-          if (range < 4.5 && max > 10) {
++          if (parameters.sensorList.isSonarUsed && range < 4.5 && max > 10) {  // TPK4560: no consumer thread without sonar
+             okvis_estimator.addSonarMeasurement(t_sonar, range, heading);
+           }
+         }
+ 
+         view_sonar_iterator++;
+-      } while (view_sonar_iterator != view_sonar.end() && t_sonar <= t);
++      }
+ 
+       // Sharmin
+       // get all Depth measurements till then
+-      /*
+-      okvis::Time t_depth=start;
+-      while (view_depth_iterator != view_depth.end() && t_depth <= t){
+-
+-              depth_node_py::Depth::ConstPtr msg = view_depth_iterator
+-             ->instantiate<depth_node_py::Depth>();
+-
+-              t_depth = okvis::Time(msg->header.stamp.sec, msg->header.stamp.nsec);
+-              // add the Depth measurement for (blocking) processing
+-              if (t_depth - start > deltaT){
+-            okvis_estimator.addDepthMeasurement(t_depth, msg->depth);
+-              }
+-              view_depth_iterator++;
+-              std::cout<< "Depth seq"<<d_cnt++<<std::endl;
+-
+-
+-              //else{std::cout<< "No depth in between found!"<<std::endl;}
+-
+-
+-      }*/
++      // TPK4560: depth re-enabled (was commented out in the ros1 branch); guarded against the end of the bag
++      {
++        okvis::Time t_depth = start;
++        while (view_depth_iterator != view_depth.end() && t_depth <= t) {
++          depth_node_py::Depth::ConstPtr msg = view_depth_iterator->instantiate<depth_node_py::Depth>();
++          t_depth = okvis::Time(msg->header.stamp.sec, msg->header.stamp.nsec);
++          if (parameters.sensorList.isDepthUsed && t_depth - start > deltaT) okvis_estimator.addDepthMeasurement(t_depth, msg->depth);
++          view_depth_iterator++;
++        }
++      }
+ 
+       // get all IMU measurements till then
+       okvis::Time t_imu = start;
+--- a/okvis_ros/CMakeLists.txt
++++ b/okvis_ros/CMakeLists.txt
+@@ -155,8 +155,8 @@
+ # now the actual applications
+ add_executable(okvis_node src/okvis_node.cpp )
+ target_link_libraries(okvis_node ${PROJECT_NAME} )
+-#add_executable(okvis_node_synchronous src/okvis_node_synchronous.cpp)
+-#target_link_libraries(okvis_node_synchronous ${PROJECT_NAME} )
++add_executable(okvis_node_synchronous src/okvis_node_synchronous.cpp)  # TPK4560: enabled
++target_link_libraries(okvis_node_synchronous ${PROJECT_NAME} )
+ add_executable(dataset_convertor src/dataset_convertor.cpp)
+ target_link_libraries(dataset_convertor ${PROJECT_NAME} )
+ 
+--- a/pose_graph/CMakeLists.txt
++++ b/pose_graph/CMakeLists.txt
+@@ -12,7 +12,7 @@
+ set(CMAKE_CXX_STANDARD 14)
+ 
+ # changed to -march=native. Working in Ubuntu 18.04 and 20.04
+-set(CMAKE_CXX_FLAGS "-march=native -fPIC -Wall")
++set(CMAKE_CXX_FLAGS "-march=native -fPIC -Wall -DGLOG_USE_GLOG_EXPORT")
+ 
+ find_package(catkin REQUIRED COMPONENTS
+     roscpp

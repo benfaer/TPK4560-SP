@@ -1,0 +1,479 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 016e743..771d5b5 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -9,21 +9,21 @@ MESSAGE("Build type: " ${CMAKE_BUILD_TYPE})
+ 
+ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS}  -Wall   -O3")
+ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall   -O3")
+-set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -march=native")
+-set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -march=native")
++set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -march=x86-64-v3")
++set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -march=x86-64-v3")
+ 
+ # Check C++11 or C++0x support
+ include(CheckCXXCompilerFlag)
+-CHECK_CXX_COMPILER_FLAG("-std=c++11" COMPILER_SUPPORTS_CXX11)
+-CHECK_CXX_COMPILER_FLAG("-std=c++0x" COMPILER_SUPPORTS_CXX0X)
++CHECK_CXX_COMPILER_FLAG("-std=c++17" COMPILER_SUPPORTS_CXX11)
++CHECK_CXX_COMPILER_FLAG("-std=c++17" COMPILER_SUPPORTS_CXX0X)
+ if(COMPILER_SUPPORTS_CXX11)
+-   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
++   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17")
+    add_definitions(-DCOMPILEDWITHC11)
+-   message(STATUS "Using flag -std=c++11.")
++   message(STATUS "Using flag -std=c++17.")
+ elseif(COMPILER_SUPPORTS_CXX0X)
+-   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++0x")
++   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++17")
+    add_definitions(-DCOMPILEDWITHC0X)
+-   message(STATUS "Using flag -std=c++0x.")
++   message(STATUS "Using flag -std=c++17.")
+ else()
+    message(FATAL_ERROR "The compiler ${CMAKE_CXX_COMPILER} has no C++11 support. Please use a different C++ compiler.")
+ endif()
+@@ -136,255 +136,6 @@ if(realsense2_FOUND)
+ endif()
+ 
+ 
+-# Build examples
+-
+-# RGB-D examples
+-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/Examples/RGB-D)
+-
+-add_executable(rgbd_tum
+-        Examples/RGB-D/rgbd_tum.cc)
+-target_link_libraries(rgbd_tum ${PROJECT_NAME})
+-
+-if(realsense2_FOUND)
+-    add_executable(rgbd_realsense_D435i
+-            Examples/RGB-D/rgbd_realsense_D435i.cc)
+-    target_link_libraries(rgbd_realsense_D435i ${PROJECT_NAME})
+-endif()
+-
+-
+-# RGB-D inertial examples
+-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/Examples/RGB-D-Inertial)
+-
+-if(realsense2_FOUND)
+-    add_executable(rgbd_inertial_realsense_D435i
+-            Examples/RGB-D-Inertial/rgbd_inertial_realsense_D435i.cc)
+-    target_link_libraries(rgbd_inertial_realsense_D435i ${PROJECT_NAME})
+-endif()
+-
+-#Stereo examples
+-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/Examples/Stereo)
+-
+-add_executable(stereo_kitti
+-        Examples/Stereo/stereo_kitti.cc)
+-target_link_libraries(stereo_kitti ${PROJECT_NAME})
+-
+-add_executable(stereo_euroc
+-        Examples/Stereo/stereo_euroc.cc)
+-target_link_libraries(stereo_euroc ${PROJECT_NAME})
+-
+-add_executable(stereo_tum_vi
+-        Examples/Stereo/stereo_tum_vi.cc)
+-target_link_libraries(stereo_tum_vi ${PROJECT_NAME})
+-
+-if(realsense2_FOUND)
+-    add_executable(stereo_realsense_t265
+-            Examples/Stereo/stereo_realsense_t265.cc)
+-    target_link_libraries(stereo_realsense_t265 ${PROJECT_NAME})
+-
+-    add_executable(stereo_realsense_D435i
+-            Examples/Stereo/stereo_realsense_D435i.cc)
+-    target_link_libraries(stereo_realsense_D435i ${PROJECT_NAME})
+-endif()
+-
+-#Monocular examples
+-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/Examples/Monocular)
+-
+-add_executable(mono_tum
+-        Examples/Monocular/mono_tum.cc)
+-target_link_libraries(mono_tum ${PROJECT_NAME})
+-
+-add_executable(mono_kitti
+-        Examples/Monocular/mono_kitti.cc)
+-target_link_libraries(mono_kitti ${PROJECT_NAME})
+-
+-add_executable(mono_euroc
+-        Examples/Monocular/mono_euroc.cc)
+-target_link_libraries(mono_euroc ${PROJECT_NAME})
+-
+-add_executable(mono_tum_vi
+-        Examples/Monocular/mono_tum_vi.cc)
+-target_link_libraries(mono_tum_vi ${PROJECT_NAME})
+-
+-if(realsense2_FOUND)
+-    add_executable(mono_realsense_t265
+-            Examples/Monocular/mono_realsense_t265.cc)
+-    target_link_libraries(mono_realsense_t265 ${PROJECT_NAME})
+-
+-    add_executable(mono_realsense_D435i
+-            Examples/Monocular/mono_realsense_D435i.cc)
+-    target_link_libraries(mono_realsense_D435i ${PROJECT_NAME})
+-endif()
+-
+-#Monocular inertial examples
+-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/Examples/Monocular-Inertial)
+-
+-add_executable(mono_inertial_euroc
+-        Examples/Monocular-Inertial/mono_inertial_euroc.cc)
+-target_link_libraries(mono_inertial_euroc ${PROJECT_NAME})
+-
+-add_executable(mono_inertial_tum_vi
+-        Examples/Monocular-Inertial/mono_inertial_tum_vi.cc)
+-target_link_libraries(mono_inertial_tum_vi ${PROJECT_NAME})
+-
+-if(realsense2_FOUND)
+-    add_executable(mono_inertial_realsense_t265
+-            Examples/Monocular-Inertial/mono_inertial_realsense_t265.cc)
+-    target_link_libraries(mono_inertial_realsense_t265 ${PROJECT_NAME})
+-
+-    add_executable(mono_inertial_realsense_D435i
+-            Examples/Monocular-Inertial/mono_inertial_realsense_D435i.cc)
+-    target_link_libraries(mono_inertial_realsense_D435i ${PROJECT_NAME})
+-endif()
+-
+-#Stereo Inertial examples
+-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/Examples/Stereo-Inertial)
+-
+-add_executable(stereo_inertial_euroc
+-        Examples/Stereo-Inertial/stereo_inertial_euroc.cc)
+-target_link_libraries(stereo_inertial_euroc ${PROJECT_NAME})
+-
+-add_executable(stereo_inertial_tum_vi
+-        Examples/Stereo-Inertial/stereo_inertial_tum_vi.cc)
+-target_link_libraries(stereo_inertial_tum_vi ${PROJECT_NAME})
+-
+-if(realsense2_FOUND)
+-    add_executable(stereo_inertial_realsense_t265
+-            Examples/Stereo-Inertial/stereo_inertial_realsense_t265.cc)
+-    target_link_libraries(stereo_inertial_realsense_t265 ${PROJECT_NAME})
+-
+-    add_executable(stereo_inertial_realsense_D435i
+-            Examples/Stereo-Inertial/stereo_inertial_realsense_D435i.cc)
+-    target_link_libraries(stereo_inertial_realsense_D435i ${PROJECT_NAME})
+-endif()
+-
+-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/Examples/Calibration)
+-if(realsense2_FOUND)
+-    add_executable(recorder_realsense_D435i
+-            Examples/Calibration/recorder_realsense_D435i.cc)
+-    target_link_libraries(recorder_realsense_D435i ${PROJECT_NAME})
+-
+-    add_executable(recorder_realsense_T265
+-            Examples/Calibration/recorder_realsense_T265.cc)
+-    target_link_libraries(recorder_realsense_T265 ${PROJECT_NAME})
+-endif()
+-
+-#Old examples
+-
+-# RGB-D examples
+-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/Examples_old/RGB-D)
+-
+-add_executable(rgbd_tum_old
+-        Examples_old/RGB-D/rgbd_tum.cc)
+-target_link_libraries(rgbd_tum_old ${PROJECT_NAME})
+-
+-if(realsense2_FOUND)
+-    add_executable(rgbd_realsense_D435i_old
+-            Examples_old/RGB-D/rgbd_realsense_D435i.cc)
+-    target_link_libraries(rgbd_realsense_D435i_old ${PROJECT_NAME})
+-endif()
+-
+-
+-# RGB-D inertial examples
+-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/Examples_old/RGB-D-Inertial)
+-
+-if(realsense2_FOUND)
+-    add_executable(rgbd_inertial_realsense_D435i_old
+-            Examples_old/RGB-D-Inertial/rgbd_inertial_realsense_D435i.cc)
+-    target_link_libraries(rgbd_inertial_realsense_D435i_old ${PROJECT_NAME})
+-endif()
+-
+-#Stereo examples
+-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/Examples_old/Stereo)
+-
+-add_executable(stereo_kitti_old
+-        Examples_old/Stereo/stereo_kitti.cc)
+-target_link_libraries(stereo_kitti_old ${PROJECT_NAME})
+-
+-add_executable(stereo_euroc_old
+-        Examples_old/Stereo/stereo_euroc.cc)
+-target_link_libraries(stereo_euroc_old ${PROJECT_NAME})
+-
+-add_executable(stereo_tum_vi_old
+-        Examples_old/Stereo/stereo_tum_vi.cc)
+-target_link_libraries(stereo_tum_vi_old ${PROJECT_NAME})
+-
+-if(realsense2_FOUND)
+-    add_executable(stereo_realsense_t265_old
+-            Examples_old/Stereo/stereo_realsense_t265.cc)
+-    target_link_libraries(stereo_realsense_t265_old ${PROJECT_NAME})
+-
+-    add_executable(stereo_realsense_D435i_old
+-            Examples_old/Stereo/stereo_realsense_D435i.cc)
+-    target_link_libraries(stereo_realsense_D435i_old ${PROJECT_NAME})
+-endif()
+-
+-#Monocular examples
+-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/Examples_old/Monocular)
+-
+-add_executable(mono_tum_old
+-        Examples_old/Monocular/mono_tum.cc)
+-target_link_libraries(mono_tum_old ${PROJECT_NAME})
+-
+-add_executable(mono_kitti_old
+-        Examples_old/Monocular/mono_kitti.cc)
+-target_link_libraries(mono_kitti_old ${PROJECT_NAME})
+-
+-add_executable(mono_euroc_old
+-        Examples_old/Monocular/mono_euroc.cc)
+-target_link_libraries(mono_euroc_old ${PROJECT_NAME})
+-
+-add_executable(mono_tum_vi_old
+-        Examples_old/Monocular/mono_tum_vi.cc)
+-target_link_libraries(mono_tum_vi_old ${PROJECT_NAME})
+-
+-if(realsense2_FOUND)
+-    add_executable(mono_realsense_t265_old
+-            Examples_old/Monocular/mono_realsense_t265.cc)
+-    target_link_libraries(mono_realsense_t265_old ${PROJECT_NAME})
+-
+-    add_executable(mono_realsense_D435i_old
+-            Examples_old/Monocular/mono_realsense_D435i.cc)
+-    target_link_libraries(mono_realsense_D435i_old ${PROJECT_NAME})
+-endif()
+-
+-#Monocular inertial examples
+-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/Examples_old/Monocular-Inertial)
+-
+-add_executable(mono_inertial_euroc_old
+-        Examples_old/Monocular-Inertial/mono_inertial_euroc.cc)
+-target_link_libraries(mono_inertial_euroc_old ${PROJECT_NAME})
+-
+-add_executable(mono_inertial_tum_vi_old
+-        Examples_old/Monocular-Inertial/mono_inertial_tum_vi.cc)
+-target_link_libraries(mono_inertial_tum_vi_old ${PROJECT_NAME})
+-
+-if(realsense2_FOUND)
+-    add_executable(mono_inertial_realsense_t265_old
+-            Examples_old/Monocular-Inertial/mono_inertial_realsense_t265.cc)
+-    target_link_libraries(mono_inertial_realsense_t265_old ${PROJECT_NAME})
+-
+-    add_executable(mono_inertial_realsense_D435i_old
+-            Examples_old/Monocular-Inertial/mono_inertial_realsense_D435i.cc)
+-    target_link_libraries(mono_inertial_realsense_D435i_old ${PROJECT_NAME})
+-endif()
+-
+-#Stereo Inertial examples
+-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/Examples_old/Stereo-Inertial)
+-
+-add_executable(stereo_inertial_euroc_old
+-        Examples_old/Stereo-Inertial/stereo_inertial_euroc.cc)
+-target_link_libraries(stereo_inertial_euroc_old ${PROJECT_NAME})
+-
+-add_executable(stereo_inertial_tum_vi_old
+-        Examples_old/Stereo-Inertial/stereo_inertial_tum_vi.cc)
+-target_link_libraries(stereo_inertial_tum_vi_old ${PROJECT_NAME})
+-
+-if(realsense2_FOUND)
+-    add_executable(stereo_inertial_realsense_t265_old
+-            Examples_old/Stereo-Inertial/stereo_inertial_realsense_t265.cc)
+-    target_link_libraries(stereo_inertial_realsense_t265_old ${PROJECT_NAME})
+-
+-    add_executable(stereo_inertial_realsense_D435i_old
+-            Examples_old/Stereo-Inertial/stereo_inertial_realsense_D435i.cc)
+-    target_link_libraries(stereo_inertial_realsense_D435i_old ${PROJECT_NAME})
+-endif()
++# TPK4560: only the CAVERN runner
++add_executable(cavern_orb Examples/cavern/cavern_orb.cc)
++target_link_libraries(cavern_orb ${PROJECT_NAME})
+diff --git a/Thirdparty/DBoW2/CMakeLists.txt b/Thirdparty/DBoW2/CMakeLists.txt
+index c312b25..88ea2f7 100644
+--- a/Thirdparty/DBoW2/CMakeLists.txt
++++ b/Thirdparty/DBoW2/CMakeLists.txt
+@@ -5,8 +5,8 @@ if(NOT CMAKE_BUILD_TYPE)
+   set(CMAKE_BUILD_TYPE Release)
+ endif()
+ 
+-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS}  -Wall  -O3 -march=native ")
+-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall  -O3 -march=native")
++set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS}  -Wall  -O3 -march=x86-64-v3 ")
++set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall  -O3 -march=x86-64-v3")
+ 
+ set(HDRS_DBOW2
+   DBoW2/BowVector.h
+diff --git a/Thirdparty/Sophus/CMakeLists.txt b/Thirdparty/Sophus/CMakeLists.txt
+index 933445b..41b4850 100644
+--- a/Thirdparty/Sophus/CMakeLists.txt
++++ b/Thirdparty/Sophus/CMakeLists.txt
+@@ -16,11 +16,11 @@ set(CMAKE_CXX_STANDARD 11)
+ IF("${CMAKE_CXX_COMPILER_ID}" STREQUAL "Clang")
+    SET(CMAKE_CXX_FLAGS_DEBUG  "-O0 -g")
+    SET(CMAKE_CXX_FLAGS_RELEASE "-O3")
+-   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Werror -Wextra  -Wno-deprecated-register -Qunused-arguments -fcolor-diagnostics")
++   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra  -Wno-deprecated-register -Qunused-arguments -fcolor-diagnostics")
+ ELSEIF("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
+    SET(CMAKE_CXX_FLAGS_DEBUG  "-O0 -g")
+    SET(CMAKE_CXX_FLAGS_RELEASE "-O3")
+-   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Werror -Wextra -std=c++11 -Wno-deprecated-declarations -ftemplate-backtrace-limit=0")
++   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -std=c++17 -Wno-deprecated-declarations -ftemplate-backtrace-limit=0")
+    SET(CMAKE_CXX_FLAGS_COVERAGE "${CMAKE_CXX_FLAGS_DEBUG} --coverage -fno-inline -fno-inline-small-functions -fno-default-inline")
+    SET(CMAKE_EXE_LINKER_FLAGS_COVERAGE "${CMAKE_EXE_LINKER_FLAGS_DEBUG} --coverage")
+    SET(CMAKE_SHARED_LINKER_FLAGS_COVERAGE "${CMAKE_SHARED_LINKER_FLAGS_DEBUG} --coverage")
+diff --git a/Thirdparty/g2o/CMakeLists.txt b/Thirdparty/g2o/CMakeLists.txt
+index 1a32ff9..4f266da 100644
+--- a/Thirdparty/g2o/CMakeLists.txt
++++ b/Thirdparty/g2o/CMakeLists.txt
+@@ -54,8 +54,8 @@ IF(OPENMP_FOUND AND G2O_USE_OPENMP)
+ ENDIF(OPENMP_FOUND AND G2O_USE_OPENMP)
+ 
+ # Compiler specific options for gcc
+-SET(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O3 -march=native")
+-SET(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -O3 -march=native")
++SET(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O3 -march=x86-64-v3")
++SET(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -O3 -march=x86-64-v3")
+ # SET(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O3")
+ # SET(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -O3")
+ 
+diff --git a/include/LoopClosing.h b/include/LoopClosing.h
+index c9ccb26..7b6bfe0 100644
+--- a/include/LoopClosing.h
++++ b/include/LoopClosing.h
+@@ -223,7 +223,7 @@ protected:
+     bool mbFixScale;
+ 
+ 
+-    bool mnFullBAIdx;
++    int mnFullBAIdx;
+ 
+ 
+ 
+diff --git a/include/System.h b/include/System.h
+index 872c86e..2662950 100644
+--- a/include/System.h
++++ b/include/System.h
+@@ -174,6 +174,7 @@ public:
+     // Information from most recent processed frame
+     // You can call this right after TrackMonocular (or stereo or RGBD)
+     int GetTrackingState();
++    int CavernMapId();   // TPK4560: id of the current Atlas map
+     std::vector<MapPoint*> GetTrackedMapPoints();
+     std::vector<cv::KeyPoint> GetTrackedKeyPointsUn();
+ 
+diff --git a/src/LoopClosing.cc b/src/LoopClosing.cc
+index 319afb5..67bcf35 100644
+--- a/src/LoopClosing.cc
++++ b/src/LoopClosing.cc
+@@ -27,6 +27,35 @@
+ 
+ #include<mutex>
+ #include<thread>
++#include<fstream>
++#include<iomanip>
++#include<cstdlib>
++
++namespace {
++// TPK4560: log every place recognition that ORB-SLAM3 accepts, so that the estimator can use it as a
++// loop factor. One line per event: type (loop/merge), whether ORB-SLAM3 applied it, the times of the current and the
++// matched keyframe, their map ids, the scale of the Sim3, and T_mc: the pose of the current camera in the matched
++// camera's frame, as measured by the place recognition (independent of the drift of the map). File: $CAVERN_LOOP_LOG.
++void CavernLogPR(const char* type, bool applied, ORB_SLAM3::KeyFrame* cur, ORB_SLAM3::KeyFrame* matched, const g2o::Sim3& Scw)
++{
++    const char* path = getenv("CAVERN_LOOP_LOG");
++    if(!path || !cur || !matched) return;
++    static std::mutex m;
++    std::lock_guard<std::mutex> lock(m);
++    std::ofstream o(path, std::ios::app);
++    Sophus::SE3d Tmw = matched->GetPose().cast<double>();
++    Eigen::Matrix3d Rcw = Scw.rotation().toRotationMatrix();
++    Eigen::Vector3d tcw = Scw.translation() / Scw.scale();
++    Sophus::SE3d Tcw(Eigen::Quaterniond(Rcw).normalized(), tcw);
++    Sophus::SE3d Tmc = Tmw * Tcw.inverse();
++    Eigen::Quaterniond q = Tmc.unit_quaternion();
++    Eigen::Vector3d t = Tmc.translation();
++    o << std::fixed << std::setprecision(6) << type << "," << (applied ? 1 : 0) << "," << cur->mTimeStamp << ","
++      << matched->mTimeStamp << "," << cur->GetMap()->GetId() << "," << matched->GetMap()->GetId() << ","
++      << Scw.scale() << "," << t.x() << "," << t.y() << "," << t.z() << ","
++      << q.x() << "," << q.y() << "," << q.z() << "," << q.w() << "\n";
++}
++}
+ 
+ 
+ namespace ORB_SLAM3
+@@ -125,6 +154,7 @@ void LoopClosing::Run()
+                         (!mpCurrentKF->GetMap()->isImuInitialized()))
+                     {
+                         cout << "IMU is not initilized, merge is aborted" << endl;
++                        CavernLogPR("merge", false, mpCurrentKF, mpMergeMatchedKF, mg2oMergeSlw);
+                     }
+                     else
+                     {
+@@ -142,6 +172,7 @@ void LoopClosing::Run()
+                         {
+                             cout << "Merge check transformation with IMU" << endl;
+                             if(mSold_new.scale()<0.90||mSold_new.scale()>1.1){
++                                CavernLogPR("merge", false, mpCurrentKF, mpMergeMatchedKF, mg2oMergeSlw);
+                                 mpMergeLastCurrentKF->SetErase();
+                                 mpMergeMatchedKF->SetErase();
+                                 mnMergeNumCoincidences = 0;
+@@ -166,6 +197,7 @@ void LoopClosing::Run()
+                         mg2oMergeSmw = gSmw2 * gSw2c * gScw1;
+ 
+                         mg2oMergeScw = mg2oMergeSlw;
++                        CavernLogPR("merge", true, mpCurrentKF, mpMergeMatchedKF, mg2oMergeSlw);
+ 
+                         //mpTracker->SetStepByStep(true);
+ 
+@@ -261,6 +293,7 @@ void LoopClosing::Run()
+ 
+                     }
+ 
++                    CavernLogPR("loop", bGoodLoop, mpCurrentKF, mpLoopMatchedKF, mg2oLoopSlw);
+                     if (bGoodLoop) {
+ 
+                         mvpLoopMapPoints = mvpLoopMPs;
+diff --git a/src/System.cc b/src/System.cc
+index 60d9c51..39de9d9 100644
+--- a/src/System.cc
++++ b/src/System.cc
+@@ -1547,3 +1547,10 @@ string System::CalculateCheckSum(string filename, int type)
+ 
+ } //namespace ORB_SLAM
+ 
++
++namespace ORB_SLAM3 {
++int System::CavernMapId() {   // TPK4560
++    Map* m = mpAtlas->GetCurrentMap();
++    return m ? static_cast<int>(m->GetId()) : -1;
++}
++}
+diff --git a/src/Tracking.cc b/src/Tracking.cc
+index 5191451..621eecc 100644
+--- a/src/Tracking.cc
++++ b/src/Tracking.cc
+@@ -2334,7 +2334,11 @@ void Tracking::Track()
+ 
+ void Tracking::StereoInitialization()
+ {
+-    if(mCurrentFrame.N>500)
++    // TPK4560 (CAVERN): the 500-keypoint and 0.5 m/s^2 initialisation thresholds can be set from the
++    // environment (a slow ROV in a dark cave has neither); defaults unchanged
++    static const int cavMinInit = getenv("CAVERN_MIN_INIT") ? atoi(getenv("CAVERN_MIN_INIT")) : 500;
++    static const bool cavFast = getenv("CAVERN_FASTINIT") != nullptr;
++    if(mCurrentFrame.N>cavMinInit)
+     {
+         if (mSensor == System::IMU_STEREO || mSensor == System::IMU_RGBD)
+         {
+@@ -2344,7 +2348,7 @@ void Tracking::StereoInitialization()
+                 return;
+             }
+ 
+-            if (!mFastInit && (mCurrentFrame.mpImuPreintegratedFrame->avgA-mLastFrame.mpImuPreintegratedFrame->avgA).norm()<0.5)
++            if (!mFastInit && !cavFast && (mCurrentFrame.mpImuPreintegratedFrame->avgA-mLastFrame.mpImuPreintegratedFrame->avgA).norm()<0.5)
+             {
+                 cout << "not enough acceleration" << endl;
+                 return;

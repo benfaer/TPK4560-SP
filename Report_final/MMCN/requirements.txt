@@ -1,0 +1,4 @@
+numpy
+scipy
+gtsam==4.3a1
+opencv-python

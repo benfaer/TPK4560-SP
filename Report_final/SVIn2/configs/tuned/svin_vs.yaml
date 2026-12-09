@@ -1,0 +1,121 @@
+%YAML:1.0
+cameras:
+    - {T_SC:
+       [0.000000, 0.000000, 1.000000, 0.159000,
+        1.000000, 0.000000, 0.000000, 0.044700,
+        0.000000, 1.000000, 0.000000, -0.000000,
+        0.000000, 0.000000, 0.000000, 1.000000],
+       image_dimension: [640, 480],
+       distortion_coefficients: [0.0, 0.0, 0.0, 0.0],
+       distortion_type: radialtangential,
+       focal_length: [286.0209, 286.0209],
+       principal_point: [319.5, 239.5]}
+
+    - {T_SC:
+       [0.000000, 0.000000, 1.000000, 0.159000,
+        1.000000, 0.000000, 0.000000, 0.164700,
+        0.000000, 1.000000, 0.000000, -0.000000,
+        0.000000, 0.000000, 0.000000, 1.000000],
+       image_dimension: [640, 480],
+       distortion_coefficients: [0.0, 0.0, 0.0, 0.0],
+       distortion_type: radialtangential,
+       focal_length: [286.0209, 286.0209],
+       principal_point: [319.5, 239.5]}
+
+
+camera_params:
+    camera_rate: 20
+    sigma_absolute_translation: 0.0
+    sigma_absolute_orientation: 0.0
+    sigma_c_relative_translation: 0.0
+    sigma_c_relative_orientation: 0.0
+
+imu_params:
+    a_max: 176.0
+    g_max: 7.8
+    sigma_g_c: 3.050e-04   # gyro noise density [rad/s/sqrt(Hz)]: synth_imu's 6.1e-5 x5, the inflation in SVIn2's own configs
+    sigma_a_c: 7.000e-03   # accel noise density [m/s^2/sqrt(Hz)]: 1.4e-3 x5
+    sigma_bg: 0.03
+    sigma_ba: 0.1
+    sigma_gw_c: 1.000e-05
+    sigma_aw_c: 1.500e-04
+    tau: 3600.0
+    g: 9.807
+    a0: [ 0.0, 0.0, 0.0 ]
+    imu_rate: 200
+    T_BS:
+        [1.0, 0.0, 0.0, 0.0,
+         0.0, 1.0, 0.0, 0.0,
+         0.0, 0.0, 1.0, 0.0,
+         0.0, 0.0, 0.0, 1.0]
+
+sonar_params:
+    T_SSo:
+        [0.000000, 0.000000, 1.000000, 0.300000,
+         -1.000000, 0.000000, 0.000000, 0.000000,
+         0.000000, -1.000000, 0.000000, -0.000000,
+         0.000000, 0.000000, 0.000000, 1.000000]
+
+numKeyframes: 5
+numImuFrames: 3
+
+ceres_options:
+    minIterations: 3
+    maxIterations: 10
+    timeLimit: -1.0   # no real-time limit per frame
+
+detection_options:
+    threshold: 30.0   # as SVIn2's config_stereo_rig_cropped, more features on smooth walls
+    octaves: 0
+    maxNoKeypoints: 400
+
+imageDelay: 0.0
+displayImages: false
+publishDebugImages: false
+useDriver: false
+
+publishing_options:
+    publish_rate: 200
+    publishLandmarks: false
+    landmarkQualityThreshold: 1.0e-2
+    maximumLandmarkQuality: 0.05
+    maxPathLength: 20
+    publishImuPropagatedState: false
+    T_Wc_W:
+        [1.0000, 0.0000, 0.0000, 0.0000,
+         0.0000, 1.0000, 0.0000, 0.0000,
+         0.0000, 0.0000, 1.0000, 0.0000,
+         0.0000, 0.0000, 0.0000, 1.0000]
+    trackedBodyFrame: B
+    velocitiesFrame: Wc
+
+isSonarUsed: true
+isDepthUsed: false
+histogramMethod: "CLAHE"   # SVIn2's underwater contrast enhancement
+claheClipLimit: 2.0   # as SVIn2's config_stereorig_v3
+claheTilesGridSize: 4
+resizeFactor: 1.0
+
+loop_closure_params:
+    enable: 0
+    min_correspondences: 25
+    pnp_reprojection_threshold: 20.0
+    pnp_ransac_iterations: 100
+    keyframe_queue: -1
+    max_yaw_diff: 25.0
+    max_position_diff: 5.0
+
+health:
+    enable: 0
+    min_keypoints: 15
+    consecutive_keyframes: 3
+    keyframe_wait_time: 2.0
+    kps_per_quadrant: 1
+
+global_map_params:
+    enable: 0
+    min_landmark_quality: 0.01
+
+output_params:
+    debug: 0
+    output_dir: /tmp/
