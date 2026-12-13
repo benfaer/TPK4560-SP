@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Cave Hall (hall_geometry.py) as a Godot scene, from Ben's sketch (06.11.2026): Cave Tunnel's start (chamber A,
+Cave Hall (hall_geometry.py) as a Godot scene, from the author's sketch (06.11.2026): Cave Tunnel's start (chamber A,
 side branch to C, main tunnel with the clean, self-similar stretch), a curved lower tunnel under the clean
 stretch, and a large open hall with a south wing at the east end. Same sensors, lamps, materials and mesh
 format as the other cave scenes (make_cave.py / make_network.py, whose functions are reused), with the

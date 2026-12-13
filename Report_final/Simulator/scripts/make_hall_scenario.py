@@ -14,7 +14,7 @@ the zones to cave_meta.json under scenarios.Cave_Hall_murky (scenes.turbid_zones
 
     python3 sim/cave/make_hall_scenario.py [SimEnvGoDot]
 
-FLS noise (17.11.2026). The FLS of the scene keeps the settings of Aardal's Sim2Real scene unless asked: speckle
+FLS noise (17.11.2026). The FLS of the scene keeps the settings of Aardal's Sim2Real scene by default: speckle
 (multiplicative intensity noise) sigma 0.5, a 3x3 Gaussian filter, no background or range noise. Compared with real
 Sonoptix ECHO images (SOLAQUA, fls_real_reference.json; fls_noise_check.py), the background is zero in both (the
 real sonar clips it) and the speckle along the echoes is close (std of the local contrast 0.39 here, 0.44 real), so

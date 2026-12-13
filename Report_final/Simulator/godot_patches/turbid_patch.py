@@ -3,8 +3,7 @@
 
 Idempotent and opt-in: UnderwaterOptics.lamp_scattering is false by default, so other scenes are unchanged.
 Changes addons/uuv_simulator/Environment/underwater_optics_effect.gd and Shaders/underwater_optics.glsl.
-Run:  python3 sim/cave/turbid_patch.py SimEnvGoDot   then   Godot --headless --path SimEnvGoDot --import
-Not to be pushed without agreement from Aardal / supervisor.
+Run:  python3 turbid_patch.py <SimEnvGoDot>   then   godot --headless --path <SimEnvGoDot> --import
 """
 import sys
 from pathlib import Path

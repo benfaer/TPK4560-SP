@@ -1,5 +1,5 @@
 """
-Cave Hall (06.11.2026, from Ben's sketch): Cave Tunnel's start, extended. Same building blocks as
+Cave Hall (06.11.2026, from the author's sketch): Cave Tunnel's start, extended. Same building blocks as
 cave_geometry.py / network_geometry.py (implicit surface, marching cubes, objects), so the other scenes
 are unchanged.
 

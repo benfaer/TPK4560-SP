@@ -28,6 +28,22 @@ This takes about 40 s and writes everything to `output/`. Each script can also b
 | `fig_error_added.py` | `fig_res_growth` | `fig:res-growth`, error added where one sensor degrades |
 | `fig_seed7_no_health_checks.py` | `fig_seed7_no_health_checks` | Seed 7, MMCN with and without health checks, the track and the error over time |
 
+## Replay of a run
+
+`replay_run.py` plays one run back as the vehicle drove it, for a reader who wants to see more than the figures. It shows the camera image, the FLS image with the cells that SOCA-CFAR kept, the real-time estimate on a top view of the cave, and the error and the health of both managers over the whole run. A box under each image says, at each moment, whether the manager uses its sensor, and if not, why: ORB-SLAM3 is not tracking, the gyro check rejected the camera, or the FLS registration is degenerate.
+
+```
+python replay_run.py                                      # MMCN in seed 5, in a window
+python replay_run.py --seed 7 --variant mmcn_no_checks    # seed 7 without health checks, where it fails
+python replay_run.py --start 280 --speed 5                # from the second turbid zone, at 5 times real time
+python replay_run.py --save output/replay.mp4 --speed 20  # the whole run as a video (needs ffmpeg)
+python replay_run.py --frames 100 205 310                 # pictures at these times, into output/
+```
+
+In the window, space pauses, the arrow keys jump 10 s or change the speed, `z` follows the vehicle on the map, `c` shows or hides the CFAR cells, and a click in the timeline jumps there.
+
+The images come from `data/replay_frames.npz` (about 30 MB): the left camera and the FLS at two frames per second, made smaller. `make_replay_frames.py` makes this file from the run folder of the simulator, which is 2.3 GB and not included. The replay also needs Pillow, which comes with matplotlib. It is not part of `make_all.py`, since it makes no figure of the report.
+
 The figures are named after their labels in the report, so the names do not change when the figures are renumbered. They are saved as PDF, as in the report, and as PNG. The report uses the font Latin Modern Roman. Without it the figures fall back to DejaVu Serif, and only the font changes.
 
 ## What the results are
@@ -53,6 +69,7 @@ The laps are split as in the report. Lap 1 runs from 0 s to 709.4 s. The vehicle
 | `fls_detections.npz` | The FLS detections of every second frame: the frame times, the number of points per frame and the row and column of each cell that SOCA-CFAR kept. `common.fls_scans` turns them into points with the equations of the method chapter |
 | `ground_truth.npz` | Time, position and heading of the vehicle |
 | `route.json` | Lap starts, turbid zones and the passes along the smooth stretch |
+| `replay_frames.npz` | The camera and FLS images at two frames per second, for `replay_run.py` only |
 
 The cave walls drawn in grey in the top views are the FLS scans placed at the true pose (`common.cave_walls`).
 
