@@ -3,7 +3,7 @@
 #
 #     ./run_svin2.sh <run folder> <settings: tuned | realtime> <out folder>
 #
-# Needs the built SVIn2 workspace (build_cloud.sh) sourced, so that rosrun finds okvis_ros.
+# Needs the built SVIn2 workspace (build_svin2.sh) sourced, so that rosrun finds okvis_ros.
 # The bag holds the stereo images, the IMU of seed 0, the profiling sonar and the depth (svin_bag.py).
 set -u
 RUN=$1; SET=$2; OUT=$3

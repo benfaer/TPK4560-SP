@@ -1,8 +1,9 @@
 """Shared look of the figures: fonts, colours, the time axis with the turbid zones, and the top view.
 
-The report uses Latin Modern Roman. If it is not installed, matplotlib falls back to DejaVu Serif,
-which changes only the font. Colours are the Okabe-Ito palette, which stays readable with colour blindness.
+The figures in the report use Latin Modern Roman. It is used here if it is installed, otherwise DejaVu Serif,
+which comes with matplotlib. Only the font changes. Colours are the Okabe-Ito palette, which stays readable with colour blindness.
 """
+import logging
 import warnings
 
 import matplotlib
@@ -14,8 +15,11 @@ import numpy as np  # noqa: E402
 import common as C  # noqa: E402
 
 warnings.filterwarnings("ignore", message="findfont")
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
+_HAS_LM = any(f.name == "Latin Modern Roman" for f in matplotlib.font_manager.fontManager.ttflist)
+FONT = "Latin Modern Roman" if _HAS_LM else "DejaVu Serif"
 plt.rcParams.update({
-    "font.family": ["Latin Modern Roman", "DejaVu Serif"], "font.size": 7.5, "axes.titlesize": 7.5,
+    "font.family": [FONT], "font.size": 7.5, "axes.titlesize": 7.5,
     "axes.labelsize": 7.5, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "legend.fontsize": 6.5,
     "axes.edgecolor": "#666666", "axes.labelcolor": "#191919", "xtick.color": "#666666", "ytick.color": "#666666",
     "text.color": "#191919", "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6,

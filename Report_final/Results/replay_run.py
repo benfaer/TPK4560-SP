@@ -54,7 +54,10 @@ from PIL import Image  # noqa: E402
 
 import common as C  # noqa: E402
 
-plt.rcParams.update({"font.family": ["Latin Modern Roman", "DejaVu Serif"], "font.size": 10,
+import logging  # noqa: E402
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
+_HAS_LM = any(f.name == "Latin Modern Roman" for f in matplotlib.font_manager.fontManager.ttflist)
+plt.rcParams.update({"font.family": ["Latin Modern Roman" if _HAS_LM else "DejaVu Serif"], "font.size": 10,
                      "axes.edgecolor": "#666666", "xtick.color": "#666666", "ytick.color": "#666666",
                      "axes.spines.top": False, "axes.spines.right": False, "toolbar": "None",
                      "keymap.back": [], "keymap.forward": [], "keymap.home": [], "keymap.zoom": []})

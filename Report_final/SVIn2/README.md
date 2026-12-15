@@ -27,7 +27,7 @@ In all four the depth sensor is off (`isDepthUsed: false`), loop closing is off,
 | `svin_ros1_tpk4560.patch` | The changes to SVIn2 (below) |
 | `build_fix/okvis_CMakeLists.txt` | The CMake file of OKVIS inside SVIn2, changed so that it finds a BRISK built from source |
 | `depth_node_py/` | A stub package for the depth message type that the node includes |
-| `build_cloud.sh` | The `catkin_make` call used for the build |
+| `build_svin2.sh` | The `catkin_make` call used for the build |
 | `svin_bag.py` | Writes the ROS bag of a simulator run: stereo images, IMU, profiling sonar and depth |
 | `configs/` | The settings of both versions, for both settings (above) |
 | `run_svin2.sh` | Runs both versions with one of the settings and evaluates them |
@@ -45,7 +45,7 @@ Only the offline node and the build were changed. The method is untouched.
 
 ## Build
 
-ROS Noetic from robostack in a micromamba environment, with BRISK (github.com/smartroboticslab/brisk) and opengv built from source. Copy `build_fix/okvis_CMakeLists.txt` over `okvis_ros/okvis/CMakeLists.txt`, apply the patch and run `build_cloud.sh` in the catkin workspace. The paths at the top of `build_cloud.sh` are those of the machine it was built on.
+ROS Noetic from robostack in a micromamba environment, with BRISK (github.com/smartroboticslab/brisk) and opengv built from source. Copy `build_fix/okvis_CMakeLists.txt` over `okvis_ros/okvis/CMakeLists.txt`, apply the patch and run `build_svin2.sh`. Set `SVIN_ENV` to the script that activates the environment and `SVIN_WS` to the catkin workspace first.
 
 ## Repeatability
 

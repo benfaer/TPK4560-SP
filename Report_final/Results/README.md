@@ -44,7 +44,7 @@ In the window, space pauses, the arrow keys jump 10 s or change the speed, `z` f
 
 The images come from `data/replay_frames.npz` (about 30 MB): the left camera and the FLS at two frames per second, made smaller. `make_replay_frames.py` makes this file from the run folder of the simulator, which is 2.3 GB and not included. The replay also needs Pillow, which comes with matplotlib. It is not part of `make_all.py`, since it makes no figure of the report.
 
-The figures are named after their labels in the report, so the names do not change when the figures are renumbered. They are saved as PDF, as in the report, and as PNG. The report uses the font Latin Modern Roman. Without it the figures fall back to DejaVu Serif, and only the font changes.
+The figures are named after their labels in the report, so the names do not change when the figures are renumbered. They are saved as PDF, as in the report, and as PNG. The figures in the report use the font Latin Modern Roman. The scripts use it if it is installed, and otherwise DejaVu Serif, which comes with matplotlib, so only the font changes.
 
 ## What the results are
 
