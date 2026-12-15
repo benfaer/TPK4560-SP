@@ -2,7 +2,7 @@
 The pose spline of the Godot simulator (addons/uuv_simulator/Tools and dataclasses/Spline/pose_spline.gd),
 reproduced in Python, plus the frame conversions used for the cave scene.
 
-Godot: X, Y up, Z.  World (ours): x = Godot X, y = Godot Z, z = down = -Godot Y.
+Godot: X, Y up, Z.  World: x = Godot X, y = Godot Z, z = down = -Godot Y.
 The vehicle's local axes in Godot: +X forward, +Y up, +Z right, so body FRD = (X, Z, -Y) locally.
 
 keypoints file rows: t, X, Y, Z, ex, ey, ez   (Godot position; Euler angles, Godot YXZ order:

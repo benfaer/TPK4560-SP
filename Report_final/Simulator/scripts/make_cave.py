@@ -14,7 +14,7 @@ marching cubes).
 Route: A -> junction -> side branch -> turn in C -> back to the junction -> main tunnel ->
 turn in B -> back through the whole main tunnel -> stop near the start in A.
 
-World frame (as the rest of our code): x, y horizontal, z down. Godot: X = x, Y = -z, Z = y.
+World frame (as in the rest of the code): x, y horizontal, z down. Godot: X = x, Y = -z, Z = y.
 The tunnel runs along +x at 8 m depth.
 
 Writes (default --out = <TPK4560-SP>/SimEnvGoDot/Tests/Cave Tunnel):
@@ -26,7 +26,7 @@ Writes (default --out = <TPK4560-SP>/SimEnvGoDot/Tests/Cave Tunnel):
     cave_preview.png                                    top and side view with the trajectory
 
 mesh .bin: int32 n_vertices, int32 n_indices, float32 positions (n,3), float32 normals (n,3),
-float32 uv (n,2) (unused: the materials are triplanar), int32 indices -- all in Godot
+float32 uv (n,2) (unused: the materials are triplanar), int32 indices, all in Godot
 coordinates, normals pointing into the cave (out of the objects).
 
     python3 make_cave.py

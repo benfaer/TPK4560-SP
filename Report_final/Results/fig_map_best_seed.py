@@ -2,7 +2,7 @@
 
     python fig_map_best_seed.py
 
-The best seed is the one where MMCN has the lowest RMS error over the whole run (seed 3). Every second FLS
+The best seed is the one where MMCN has the lowest RMS error over the whole run (seed 4). Every second FLS
 frame is placed with the smoothed estimate of MMCN, the position shifted to start at the true start and the
 heading given by the AHRS heading plus the estimated heading offset. The grey points are the same scans
 placed at the true pose. Half of the red points and 30 % of the grey points are drawn.

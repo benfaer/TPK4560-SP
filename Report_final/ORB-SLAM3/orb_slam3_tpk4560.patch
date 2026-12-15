@@ -377,8 +377,8 @@ index 319afb5..67bcf35 100644
 +#include<cstdlib>
 +
 +namespace {
-+// TPK4560: log every place recognition that ORB-SLAM3 accepts, so that the estimator can use it as a
-+// loop factor. One line per event: type (loop/merge), whether ORB-SLAM3 applied it, the times of the current and the
++// TPK4560: log every place recognition that ORB-SLAM3 accepts. Loop closing is off in the report, so the
++// log is not used there. One line per event: type (loop/merge), whether ORB-SLAM3 applied it, the times of the current and the
 +// matched keyframe, their map ids, the scale of the Sim3, and T_mc: the pose of the current camera in the matched
 +// camera's frame, as measured by the place recognition (independent of the drift of the map). File: $CAVERN_LOOP_LOG.
 +void CavernLogPR(const char* type, bool applied, ORB_SLAM3::KeyFrame* cur, ORB_SLAM3::KeyFrame* matched, const g2o::Sim3& Scw)

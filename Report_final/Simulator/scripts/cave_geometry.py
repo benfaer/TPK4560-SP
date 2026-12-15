@@ -149,9 +149,8 @@ def mesh_cave(field):
     remap = -np.ones(len(V), int)
     remap[keep_v] = np.arange(keep_v.sum())
     V, Nmc, F = V[keep_v], Nmc[keep_v], remap[F]
-    # skimage (gradient_direction="descent") already gives normals towards the lower values, i.e. into the
-    # cave (the field is negative inside). Negating them (as before 15.10.2026) made the walls face the rock:
-    # the camera did not show it (both sides drawn), but the sonars (n.v from the normal buffer) got no echo.
+    # skimage (gradient_direction="descent") gives normals towards the lower values, i.e. into the cave
+    # (the field is negative inside). The sonars need the walls to face the cave, or they get no echo.
     N_in = Nmc / np.maximum(np.linalg.norm(Nmc, axis=1, keepdims=True), 1e-12)   # into the cave
     return V, F, N_in, n
 

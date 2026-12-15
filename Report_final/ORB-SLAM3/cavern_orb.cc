@@ -1,5 +1,5 @@
 /**
- * CAVERN (TPK4560): ORB-SLAM3 on a Godot cave run, offline, mono-inertial or stereo-inertial.
+ * TPK4560: ORB-SLAM3 on a Godot cave run, offline, mono-inertial or stereo-inertial.
  *
  *   cavern_orb <vocab> <settings.yaml> <run folder> <mono|stereo> <out.csv> [t0] [t1]
  *

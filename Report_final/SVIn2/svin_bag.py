@@ -29,7 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
-P_ATM, RHO, G = 101325.0, 1025.0, 9.807          # as sim/godot_log.py (EnvironmentManager defaults)
+P_ATM, RHO, G = 101325.0, 1025.0, 9.807          # EnvironmentManager defaults of SimEnvGoDot
 
 # --- scene geometry (Godot vehicle axes x fwd, y up, z right -> FRD: (x, z, -y)) -----------------
 CAM_L_GODOT = (0.159, 0.0, 0.0447)

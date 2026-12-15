@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Cave Hall (hall_geometry.py) as a Godot scene, from the author's sketch (06.11.2026): Cave Tunnel's start (chamber A,
+Cave Hall (hall_geometry.py) as a Godot scene, from the author's sketch: Cave Tunnel's start (chamber A,
 side branch to C, main tunnel with the clean, self-similar stretch), a curved lower tunnel under the clean
 stretch, and a large open hall with a south wing at the east end. Same sensors, lamps, materials and mesh
 format as the other cave scenes (make_cave.py / make_network.py, whose functions are reused), with the
@@ -12,7 +12,7 @@ south wing -> vestibule -> curved lower tunnel west -> main tunnel -> A. No turn
 Turbid zones (Petzold turbid harbour water + lamp backscatter, turbidity_zones.gd), 20 s each with 2 s ramps,
 in the middle of the first pass of each region:
     clutter  side branch, outbound (narrow rock passage: the FLS sees plenty)
-    clean    clean stretch, eastbound (camera blind AND FLS degenerate along the passage: the worst case)
+    clean    clean stretch, eastbound (the camera is blind and the FLS degenerate along the passage)
     curve    curved lower tunnel, westbound (a turning rock passage)
 The hall itself is clear water: there the camera and the FLS are tested on far walls and open space.
 
@@ -21,7 +21,7 @@ Writes (default --out = <TPK4560-SP>/SimEnvGoDot/Tests/Cave Hall):
     keypoints_cave.txt, cave_hall.tscn (root Cave_Hall), cave_hall_turbid.tscn (root Cave_Hall_turbid),
     turbidity_zones.gd, cave_meta.json, cave_preview.png
 
-    python3 sim/cave/make_hall.py
+    python3 make_hall.py
 """
 
 from __future__ import annotations
@@ -105,7 +105,7 @@ def zone_windows(world, half=10.0):
 
 
 def turbid_scene(txt, windows, ramp=2.0, name="Cave_Hall_turbid"):
-    """As make_turbid.py: rename the root and add the TurbidityZones node."""
+    """Rename the root node and add the TurbidityZones node."""
     t = txt.replace('[node name="Cave_Hall" type="Node3D"]', f'[node name="{name}" type="Node3D"]')
     assert t != txt
     ext = '[ext_resource type="Script" path="res://Tests/Cave Hall/turbidity_zones.gd" id="turb"]\n'

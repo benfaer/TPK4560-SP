@@ -6,7 +6,7 @@ The run folder is the output of the simulator (see ../Simulator/README.md), abou
 needs a small copy of it, so this script keeps two frames per second of each sensor and makes them smaller:
 the left camera image at 320 x 240 pixels as JPEG, and the FLS image at half the range resolution
 (304 range cells x 256 beams) as PNG. Each new FLS cell is the brighter of the two it replaces, so the thin
-echoes keep their strength. The result is about 25 MB and is already included in data/, so this
+echoes keep their strength. The result is about 30 MB and is already included in data/, so this
 script is only needed to make it again. It needs Pillow, which matplotlib already depends on.
 """
 import argparse

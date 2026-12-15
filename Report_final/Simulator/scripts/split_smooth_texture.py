@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Split the mud-textured main tunnel of Cave Hall (data/tunnel.bin) into the smooth, self-similar stretch
-(data/smooth.bin) and the rest (data/tunnel_rest.bin), so a scene can give the smooth stretch another texture
-(05.12.2026). The geometry is not changed, only which faces belong to which part: the FLS, which sees ranges and
+(data/smooth.bin) and the rest (data/tunnel_rest.bin), so a scene can give the smooth stretch another texture.
+The geometry is not changed, only which faces belong to which part: the FLS, which sees ranges and
 normals and not the texture, gives the same echoes. data/tunnel.bin is left as it is (the other scenes use it).
 
-    python3 sim/cave/split_smooth_texture.py [SimEnvGoDot]
+    python3 split_smooth_texture.py [SimEnvGoDot]
 
 Smooth stretch: faces whose centre has world x in [CLEAN[0] - 1.5, 35.5] m, i.e. the self-similar stretch
 x 22.5-33.5 (hall_geometry.CLEAN) with the 1.5 m blend at its west end, up to the east end of the tunnel part.

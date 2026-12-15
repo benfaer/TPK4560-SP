@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Additions to the generated Cave Network scene for the SVIn2 comparison (21.10.2026). Scene and
+Additions to the generated Cave Network scene for the SVIn2 comparison. Scene and
 logger settings only; the sensor models of SimEnvGoDot are not changed.
 
   add_profiling_sonar  a second MSIS as a profiling sonar like SVIn2's Imagenex 831L: it spins about
@@ -10,7 +10,7 @@ logger settings only; the sensor models of SimEnvGoDot are not changed.
                        every 4 s); 50 pings/s gives 1.8 deg steps (the 831L steps 0.9 deg; 100 pings/s
                        is above the 60 rendered frames per simulated second of --fixed-fps 60).
                        500 bins over 6 m. Logged to msis_profiling.csv (t_s, angle_deg, bins).
-  set_no_sunlight      no sunlight in the cave (optics patch: no sun, ambient or sky light, no depth loss); lamps 16 (22.10.2026)
+  set_no_sunlight      no sunlight in the cave (optics patch: no sun, ambient or sky light, no depth loss); lamps 16
   set_camera_ext       camera images as JPEG (Godot save_jpg, quality 0.75): ~20 kB instead of ~390 kB
                        per 640x480 frame, so the 20 Hz stereo pair of the 498 s run fits on disk.
 
@@ -88,7 +88,7 @@ LAMP_ENERGY = 16.0    # the lamp energy the scene had before the sunlight fix (n
 
 
 def set_no_sunlight(txt: str, lamp_energy: float = LAMP_ENERGY) -> str:
-    """No sunlight in the cave (SimEnvGoDot patched with svin_baseline/no_sunlight_patch.py): the optics
+    """No sunlight in the cave (SimEnvGoDot patched with ../godot_patches/no_sunlight_patch.py): the optics
     shader no longer darkens the scene, including the vehicle's own lamps, with depth (as downwelling
     sunlight). The lamps are then set to `lamp_energy`."""
     if "sunlight = false" not in txt:

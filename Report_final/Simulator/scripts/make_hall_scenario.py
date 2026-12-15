@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cave Hall, scenario 'murky' (09.11.2026): the same cave and route as cave_hall_turbid.tscn, but with five longer
+"""Cave Hall, scenario 'murky': the same cave and route as cave_hall_turbid.tscn, but with five longer
 turbid zones covering 42 % of the route (104 of 245 m) instead of three 20 s zones (10 %):
 
     branch  48-135 s  the whole side branch, out and back, with chamber C (30 m of narrow rock)
@@ -12,35 +12,34 @@ Same water (Petzold turbid harbour) and lamp backscatter, 2 s ramps. Needs only 
 writes <Cave Hall>/cave_hall_murky.tscn (root node Cave_Hall_murky -> SimulationOutput/Cave_Hall_murky) and adds
 the zones to cave_meta.json under scenarios.Cave_Hall_murky (scenes.turbid_zones reads them for that run).
 
-    python3 sim/cave/make_hall_scenario.py [SimEnvGoDot]
+    python3 make_hall_scenario.py [SimEnvGoDot]
 
-FLS noise (17.11.2026). The FLS of the scene keeps the settings of Aardal's Sim2Real scene by default: speckle
+FLS noise. The FLS of the scene keeps the settings of Aardal's Sim2Real scene by default: speckle
 (multiplicative intensity noise) sigma 0.5, a 3x3 Gaussian filter, no background or range noise. Compared with real
-Sonoptix ECHO images (SOLAQUA, fls_real_reference.json; fls_noise_check.py), the background is zero in both (the
+Sonoptix ECHO images from SOLAQUA, the background is zero in both (the
 real sonar clips it) and the speckle along the echoes is close (std of the local contrast 0.39 here, 0.44 real), so
 no background noise is added; sigma 0.6 brings the speckle to the real level. A scenario with it:
 
-    python3 sim/cave/make_hall_scenario.py --name Cave_Hall_murky_noise --fls-speckle 0.6
+    python3 make_hall_scenario.py --name Cave_Hall_murky_noise --fls-speckle 0.6
     # writes cave_hall_murky_noise.tscn (root Cave_Hall_murky_noise -> SimulationOutput/Cave_Hall_murky_noise)
-    # check a short test run against the real images before the full run:  python3 sim/cave/fls_noise_check.py <run>
 
-Several laps (01.12.2026). --laps N drives the route N times: after a lap the vehicle turns on the spot in chamber
+Several laps. --laps N drives the route N times: after a lap the vehicle turns on the spot in chamber
 A back to the start heading (--turn-s, 102 deg) and moves the last 0.36 m to the start pose, then the next lap
 begins (with its own 4 s dwell). The turbid zones repeat in every lap. The route is written to
 keypoints_cave_<N>laps.txt and the scene points to it; cave_meta.json gets laps, lap_starts, keypoints and
 godot_frames under the scenario, and scenes.keypoints(run) uses that file. For loop closure: in the second lap the
 camera sees every place again from the same direction.
 
-    python3 sim/cave/make_hall_scenario.py --name Cave_Hall_murky_noise_2laps --fls-speckle 0.6 --laps 2
+    python3 make_hall_scenario.py --name Cave_Hall_murky_noise_2laps --fls-speckle 0.6 --laps 2
 
-Textured, clear smooth stretch (05.12.2026). To test whether the camera can carry the estimate where the FLS is
+Textured, clear smooth stretch. To test whether the camera can carry the estimate where the FLS is
 degenerate, the smooth stretch can be made clear (--no-zone smooth) and given the rock texture of the rest of the
-cave instead of the faint mud (--textured-smooth; run sim/cave/split_smooth_texture.py once first, it writes
+cave instead of the faint mud (--textured-smooth; run split_smooth_texture.py once first, it writes
 data/smooth.bin and data/tunnel_rest.bin). The geometry is unchanged, so the FLS still sees the same walls.
 --fls-range and --fls-bins set the FLS to the setting of the real ECHO in the lab recording (9 m, 608 samples):
 
-    python3 sim/cave/split_smooth_texture.py
-    python3 sim/cave/make_hall_scenario.py --name Cave_Hall_textured_2laps --fls-speckle 0.6 --laps 2 \
+    python3 split_smooth_texture.py
+    python3 make_hall_scenario.py --name Cave_Hall_textured_2laps --fls-speckle 0.6 --laps 2 \
         --no-zone smooth --textured-smooth --fls-range 9 --fls-bins 608
 
 Without options the result is the same cave_hall_murky.tscn as before.

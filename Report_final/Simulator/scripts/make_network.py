@@ -13,13 +13,13 @@ only while it moves horizontally (in the shaft it heaves straight up).
 Writes (default --out = <TPK4560-SP>/SimEnvGoDot/Tests/Cave Network):
     data/rock.bin, data/tunnel.bin, data/objects.bin, data/rock.png, data/mud.png
     data/map_slice.npy        wall and object points at the vehicle's depth (world x, y, kind), for
-                              cave_live.py and the map error in sonar_cave.py
+                              the top-view map
     keypoints_cave.txt        trajectory (PoseSplineFollower)
     cave_network.tscn         the scene (root node Cave_Network: Godot writes to SimulationOutput/Cave_Network)
     cave_meta.json            geometry, regions, clean stretch, trajectory
     cave_preview.png          top view, depth profile, clearance
 
-    python3 sim/cave/make_network.py
+    python3 make_network.py
 """
 
 from __future__ import annotations
@@ -173,9 +173,8 @@ def trajectory(speed, dwell=4.0, dt=0.2, seed=2, spin_T=36.0):
 
 
 def outage_windows(world, dwell=4.0):
-    """DVL outages (s from the start of the log, as rovio_cave.OUTAGES): 20 s in the middle of the clean
-    stretch, of the rock corridor and of the climb up the shaft; and two 5 s ones in the clean stretch
-    for run_cave.py."""
+    """DVL outages (s from the start of the log): 20 s in the middle of the clean
+    stretch, of the rock corridor and of the climb up the shaft; and two 5 s ones in the clean stretch."""
     t, x, y, z = world[:, 0], world[:, 1], world[:, 2], world[:, 3]
     reg = np.array([NG.region(p) for p in world[:, 1:4]])
 

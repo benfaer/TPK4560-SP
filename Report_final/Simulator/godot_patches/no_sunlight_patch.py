@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Opt-in 'no sunlight' switch for SimEnvGoDot's underwater optics (TPK4560, 22.10.2026).
+"""Opt-in 'no sunlight' switch for SimEnvGoDot's underwater optics (TPK4560).
 Default unchanged (sunlight on): only scenes that set sunlight = false on the Environment instance
 (EnvironmentManager, forwarded to OceanEnvironment and UnderwaterOptics) are affected.
 With sunlight off: (1) the downwelling depth loss exp(-c*depth/mu0) is no longer applied to the
