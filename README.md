@@ -21,7 +21,7 @@ Everything used for the report is in [`Report_final/`](Report_final/). Its [READ
 ```
 cd Report_final/Results
 python3 -m venv .venv
-source .venv/bin/activate          # on Windows: .venv\Scripts\activate
+source .venv/bin/activate          
 pip install -r requirements.txt
 python replay_run.py
 ```
